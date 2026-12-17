@@ -257,11 +257,11 @@ The question behind this project is:
 
 > **What if the accounting system didn't just record the business — what if it actually understood the business activity happening around it?**
 
-Tally AI Native is designed around that idea.
+Tally AI Native explores that idea through AI-assisted document understanding and controlled business workflows.
 
-AI agents can interpret documents and business events, extract structured information, determine the appropriate workflow and execute the deterministic parts through controlled tools.
+AI agents can interpret documents and business events, extract structured information, determine the appropriate workflow and execute deterministic operations through controlled tools.
 
-The interesting engineering challenge is making **probabilistic AI work safely inside a system where financial correctness cannot be probabilistic.**
+The engineering challenge is making **probabilistic AI work safely inside a system where financial correctness cannot be probabilistic.**
 
 That means combining AI with deterministic validation, accounting logic, transactions, permissions, auditability and reliable workflows.
 
@@ -270,104 +270,43 @@ That means combining AI with deterministic validation, accounting logic, transac
 
 ---
 
-## ☎️ [AI Receptionist](https://github.com/AlekhyaGudibandla/AI-receptionist)
+## ☎️ [VoiceQA](https://github.com/AlekhyaGudibandla/Voice-QA)
 
-### Turning a conversation into an executable workflow
+### AI observability, simulation and governance for voice agents
 
-Calling a business sounds simple:
+Voice agents can sound convincing while still failing at the things that matter: answering accurately, completing a task, following instructions, handling interruptions or respecting safety constraints.
 
-> *"Are you open?"*  
-> *"Do you have an appointment tomorrow?"*  
-> *"Book me for 4 PM."*
+VoiceQA explores how to evaluate those systems beyond a single pass/fail score.
 
-But underneath that conversation are business information, calendars, availability, appointment rules, conflict detection and sometimes human escalation.
+It ingests call recordings, transcribes audio, evaluates conversations across multiple dimensions and turns the results into traceable quality signals. It also supports simulated conversations using configurable personas and test scenarios, making it possible to assess agent behavior before and after changes.
 
-So instead of building another chatbot, this project explores:
+The evaluation workflow is orchestrated as a LangGraph pipeline. Asynchronous workers handle longer-running processing, while Server-Sent Events stream progress to the dashboard instead of requiring clients to repeatedly poll for updates.
 
-> **What if the conversation itself became the interface to the business?**
-
-The AI Receptionist understands the caller, maintains conversational context, invokes the appropriate tools, checks real availability, books appointments and handles conflicts rather than simply generating a response.
-
-The interesting engineering challenge is **real-time orchestration**.
-
-Speech has to feel natural while the system may simultaneously need to understand the caller, reason about the request, retrieve information and interact with external systems.
+The interesting engineering challenge is connecting **audio processing, asynchronous orchestration, LLM-based evaluation and real-time observability** into one coherent system.
 
 **Engineering:**  
-`Speech-to-Text` · `Text-to-Speech` · `Voice Agents` · `Streaming` · `Tool Calling` · `WebSockets` · `Scheduling` · `Calendar Systems` · `Conflict Detection` · `Human Handoff`
-
-Designed initially around healthcare while keeping the underlying architecture adaptable to other appointment-driven businesses.
+`Python` · `FastAPI` · `Next.js` · `TypeScript` · `LangGraph` · `PostgreSQL` · `Redis` · `Celery` · `MinIO / S3` · `Server-Sent Events` · `Speech-to-Text` · `Voice Agent Simulation` · `LLM Evaluation` · `Governance`
 
 ---
 
-## 👗 [AI Wardrobe Manager](https://github.com/AlekhyaGudibandla/AI-wardrobe-manager)
+## 📈 [MarketPulse](https://github.com/AlekhyaGudibandla/Market-Pulse)
 
-### Making personal recommendations actually personal
+### A continuously evolving competitive intelligence engine
 
+Competitive intelligence is not just about collecting articles or summarizing announcements. The useful questions are about change:
 
-The obvious version of a wardrobe app is:
+What changed in the landscape? Which companies or technologies are connected? Is this development genuinely new? What could it affect, and what evidence supports that conclusion?
 
-> *"Upload your clothes and get outfit recommendations."*
+MarketPulse models the competitive landscape for AI hardware and developer tools as a temporal knowledge graph. Incoming news, blogs, patents and press releases move through an event-driven ingestion pipeline, where duplicate events are filtered before downstream enrichment.
 
-But clothing recommendations become much more interesting once the system remembers **the person**.
+Kafka decouples ingestion from processing. Entity resolution connects aliases to canonical companies and technologies, while a bi-temporal graph preserves how relationships change over time rather than overwriting historical state.
 
-What have they worn recently?
+For investigation, the retrieval engine routes queries across multiple strategies, including hybrid search, GraphRAG, temporal retrieval, multi-hop exploration and contradiction-aware retrieval. Generated intelligence is tied to evidence, with rule-based fallbacks designed to keep core processing reliable when an AI provider is unavailable.
 
-What do they usually like?
-
-What's appropriate for the occasion?
-
-What colours do they prefer?
-
-What combinations have already been used?
-
-How long should something stay out of rotation?
-
-What should be recommended today rather than simply what *can* be recommended?
-
-The system therefore combines visual understanding with personalization and usage history.
-
-The goal isn't to generate more outfits.
-
-> **It's to make the right outfit easier to find.**
+The central engineering challenge is turning **continuously arriving, sometimes duplicated or conflicting information into a traceable and queryable model of how a market is changing.**
 
 **Engineering:**  
-`Multimodal AI` · `Computer Vision` · `Embeddings` · `Recommendation Systems` · `Semantic Search` · `Preference Modeling` · `Usage History` · `Personalization`
-
-<br clear="right"/>
-
----
-
-## 🎯 [Focus AI](https://github.com/AlekhyaGudibandla/Focus-AI)
-
-### Making productivity behave more like a system
-
-Most productivity applications give you another checklist, timer or dashboard.
-
-But sometimes the problem isn't knowing **what** to do.
-
-It's actually doing it.
-
-Focus AI explores a different approach:
-
-> **What if learning and focus were structured as an interactive progression system rather than an endless stream of content?**
-
-Courses become journeys.
-
-Tasks unlock progression.
-
-Focus sessions become meaningful state changes.
-
-Performance can influence what happens next.
-
-Accountability becomes part of the system instead of something the user has to maintain manually.
-
-This turns a simple productivity application into a combination of:
-
-`AI Personalization` · `Recommendation Systems` · `Behavioral Signals` · `Stateful Workflows` · `Progression Logic` · `Real-Time Sessions`
-
-The goal is not another productivity dashboard.
-
-**It's to make doing the work harder to avoid.**
+`Python` · `FastAPI` · `Apache Kafka` · `Neo4j` · `PostgreSQL` · `pgvector` · `Redis` · `Temporal Knowledge Graphs` · `Entity Resolution` · `Hybrid Retrieval` · `GraphRAG` · `Multi-Agent Workflows` · `LLM Fallbacks` · `Next.js` · `TypeScript`
 
 ---
 
